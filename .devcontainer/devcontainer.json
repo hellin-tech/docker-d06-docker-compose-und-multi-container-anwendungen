@@ -1,0 +1,37 @@
+{
+  "name": "D-06: Docker Compose",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true,
+      "dockerDashComposeVersion": "v2"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "18"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "streetsidesoftware.code-spell-checker-german",
+        "dbaeumer.vscode-eslint",
+        "ms-vscode.live-server"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.fontSize": 14,
+        "workbench.startupEditor": "readme"
+      }
+    }
+  },
+  "postCreateCommand": "cd aufgaben/novatech-platform/api && npm install && echo '' && echo '✅ Umgebung bereit!' && docker --version && docker compose version && echo '' && echo '👉 Starte mit: cat README.md'",
+  "forwardPorts": [3000, 5432, 8080],
+  "portsAttributes": {
+    "3000": { "label": "NovaTech API", "onAutoForward": "notify" },
+    "5432": { "label": "PostgreSQL", "onAutoForward": "notify" },
+    "8080": { "label": "Adminer/Web", "onAutoForward": "notify" }
+  },
+  "remoteUser": "vscode"
+}

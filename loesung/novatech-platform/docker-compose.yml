@@ -1,0 +1,63 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: novatech-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-novatech}
+      POSTGRES_USER: ${DB_USER:-novatech}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dev-password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    ports:
+      - "5432:5432"
+    networks:
+      - novatech-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novatech -d novatech"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./api
+    container_name: novatech-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-novatech}
+      DB_USER: ${DB_USER:-novatech}
+      DB_PASSWORD: ${DB_PASSWORD:-dev-password}
+      API_VERSION: "1.0.0"
+      NODE_ENV: ${NODE_ENV:-development}
+    ports:
+      - "3000:3000"
+    networks:
+      - novatech-net
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:10.2.0
+    container_name: novatech-grafana
+    ports:
+      - "4000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - novatech-net
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    restart: unless-stopped
+
+networks:
+  novatech-net:
+    driver: bridge
+
+volumes:
+  pgdata:
+  grafana-data:

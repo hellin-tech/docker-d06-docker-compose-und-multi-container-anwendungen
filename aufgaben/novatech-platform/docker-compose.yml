@@ -1,0 +1,39 @@
+# TODO: Erstelle die Docker Compose-Konfiguration für NovaTech
+#
+# Services:
+# 1. postgres (Image: postgres:16-alpine)
+#    - Environment: POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD
+#    - Volume für /var/lib/postgresql/data
+#    - Init-Script: ./db/init.sql nach /docker-entrypoint-initdb.d/
+#    - Port: 5432
+#
+# 2. api (Build aus ./api)
+#    - Depends on: postgres
+#    - Environment: DB_HOST, DB_USER, DB_PASSWORD, DB_NAME
+#    - Port: 3000:3000
+#
+# 3. grafana (Image: grafana/grafana:10.2.0)
+#    - Port: 4000:3000
+#    - Volume für /var/lib/grafana
+#
+# Netzwerk: novatech-net
+# Volumes: pgdata, grafana-data
+
+version: "3.8"
+
+services:
+  # Dein Code hier:
+  postgres:
+    # TODO
+
+  api:
+    # TODO
+
+  grafana:
+    # TODO
+
+networks:
+  # TODO
+
+volumes:
+  # TODO
